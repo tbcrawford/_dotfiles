@@ -1,12 +1,12 @@
 # Global fnox config. References only: never put a secret value in this file.
 #
-# Agents run secret-consuming commands with `hts env run -- <cmd>`, which uses
-# the daemon cache non-interactively and redacts values from the output.
-# The human warms the cache once a day with `hts env unlock` (Touch ID).
+# Agents run secret-consuming commands with `dev env run -- <cmd>` (the devroot
+# CLI), which uses the daemon cache non-interactively and redacts values from the
+# output. The human warms the cache once a day with `dev env unlock` (Touch ID).
 # The com.tylercrawford.fnox-lock LaunchAgent stops the daemon at local midnight.
 #
-# Opt-in secret sets live in ./profiles/<name>.toml and load only through
-# `hts env run --profile <name>` (fnox -c). fnox 1.50.0's daemon only caches the
+# Opt-in secret sets can live in ./profiles/<name>.toml and load only through
+# `dev env run --profile <name>` (fnox -c). fnox 1.50.0's daemon only caches the
 # default profile, so they are separate config files, not [profiles.*] tables.
 
 redact_exec = true
