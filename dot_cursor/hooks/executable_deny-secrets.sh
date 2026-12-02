@@ -10,7 +10,7 @@ dot='\.'
 pe='print''env'
 env_file="(^|[^A-Za-z0-9_.-])${dot}env(${dot}(local|development|production|staging|test)|${dot}[A-Za-z0-9_-]+${dot}local)?([^A-Za-z0-9_.-]|\$)"
 env_dump="(^|[^A-Za-z0-9_-])${pe}([^A-Za-z0-9_-]|\$)|(^|[;&|]|--)[[:space:]]*env[[:space:]]*(\$|[;&|])|\"command\" *: *\"env\"|(^|[^A-Za-z0-9_-])op +(environment +)?read([^A-Za-z0-9_-]|\$)"
-# Commands that print secret values or a resolved environment. Agents use `hts env run -- <cmd>`.
+# Commands that print secret values or a resolved environment. Agents use `dev env run -- <cmd>`.
 b='([^A-Za-z0-9_-]|$)'
 secret_cmd="(^|[^A-Za-z0-9_.-])(fnox[^;&|]*[[:space:]](get|export|env|edit|tui|-V|--values)$b|op[[:space:]]+(read|inject|item[[:space:]]+get|environment[[:space:]]+(read|secret))$b|op[[:space:]]+run[^;&|]*--no-masking|mise[[:space:]]+env$b|security[[:space:]]+(find-generic-password|find-internet-password|dump-keychain)|export[[:space:]]+-p$b|docker([[:space:]]+-[^[:space:]]+)*[[:space:]]+(compose[[:space:]]+config|inspect)$b|docker-compose[[:space:]]+config)"
 
@@ -40,7 +40,7 @@ fi
 
 if [ -n "$command" ] && printf '%s' "$command" | grep -Eq "$secret_cmd"; then
   # shellcheck disable=SC2016 # backticks are Markdown in the message
-  printf '%s\n' '{"permission":"deny","user_message":"Blocked: commands that print secrets are off-limits to agents.","agent_message":"Commands that print secret values are denied by policy. Run the command that needs secrets as `hts env run -- <cmd>`; if it reports a cold cache, ask the user to run `hts env unlock`."}'
+  printf '%s\n' '{"permission":"deny","user_message":"Blocked: commands that print secrets are off-limits to agents.","agent_message":"Commands that print secret values are denied by policy. Run the command that needs secrets as `dev env run -- <cmd>`; if it exits 3 (locked), ask the user to run `dev env unlock`."}'
 elif printf '%s' "$subject" | grep -Eq "$env_file|$env_dump"; then
   printf '%s\n' '{"permission":"deny","user_message":"Blocked: dotenv files and environment dumps are off-limits to agents.","agent_message":"Access to dotenv files and environment dumps is denied by policy. Ask the user for any secret you need; do not try another route."}'
 else
