@@ -1,6 +1,10 @@
 {
   "permissions": {
     "deny": [
+      "Bash(auth0 * --reveal-secrets*)",
+      "Bash(auth0 login * --client-secret*)",
+      "Bash(auth0 test login*)",
+      "Bash(auth0 test token*)",
       "Bash(docker compose config:*)",
       "Bash(docker inspect:*)",
       "Bash(env)",

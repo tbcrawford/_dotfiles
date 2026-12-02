@@ -12,7 +12,7 @@ env_file="(^|[^A-Za-z0-9_.-])${dot}env(${dot}(local|development|production|stagi
 env_dump="(^|[^A-Za-z0-9_-])${pe}([^A-Za-z0-9_-]|\$)|(^|[;&|]|--)[[:space:]]*env[[:space:]]*(\$|[;&|])|\"command\" *: *\"env\"|(^|[^A-Za-z0-9_-])op +(environment +)?read([^A-Za-z0-9_-]|\$)"
 # Commands that print secret values or a resolved environment. Agents use `dev env run -- <cmd>`.
 b='([^A-Za-z0-9_-]|$)'
-secret_cmd="(^|[^A-Za-z0-9_.-])(fnox[^;&|]*[[:space:]](get|export|env|edit|tui|-V|--values)$b|op[[:space:]]+(read|inject|item[[:space:]]+get|environment[[:space:]]+(read|secret))$b|op[[:space:]]+run[^;&|]*--no-masking|mise[[:space:]]+env$b|security[[:space:]]+(find-generic-password|find-internet-password|dump-keychain)|export[[:space:]]+-p$b|docker([[:space:]]+-[^[:space:]]+)*[[:space:]]+(compose[[:space:]]+config|inspect)$b|docker-compose[[:space:]]+config)"
+secret_cmd="(^|[^A-Za-z0-9_.-])(fnox[^;&|]*[[:space:]](get|export|env|edit|tui|-V|--values)$b|auth0[^;&|]*--reveal-secrets|auth0[[:space:]]+test[[:space:]]+(token|login)$b|auth0[[:space:]]+login[^;&|]*--client-secret|op[[:space:]]+(read|inject|item[[:space:]]+get|environment[[:space:]]+(read|secret))$b|op[[:space:]]+run[^;&|]*--no-masking|mise[[:space:]]+env$b|security[[:space:]]+(find-generic-password|find-internet-password|dump-keychain)|export[[:space:]]+-p$b|docker([[:space:]]+-[^[:space:]]+)*[[:space:]]+(compose[[:space:]]+config|inspect)$b|docker-compose[[:space:]]+config)"
 
 command=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/null)
 paths=$(printf '%s' "$input" | jq -r '.tool_input // {} | [.path, .file_path, .target_notebook, .glob, .glob_pattern, .target_directory] | map(select(type == "string")) | .[]' 2>/dev/null)
