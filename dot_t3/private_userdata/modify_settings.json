@@ -1,0 +1,11 @@
+#!/bin/sh
+# ~/.t3/userdata/settings.json is mostly T3 Code's own state, so only the executor MCP server is managed here.
+# T3 gives this server to every agent session it starts, whatever the provider.
+set -eu
+
+current="$(cat)"
+[ -n "$current" ] || current='{}'
+
+printf '%s\n' "$current" | jq --arg cmd "$HOME/.local/share/mise/shims/executor" '.mcpServers = ((.mcpServers // {}) + {
+  "executor": {"enabled": true, "transport": {"type": "stdio", "command": $cmd, "args": ["mcp"], "env": []}}
+})'
