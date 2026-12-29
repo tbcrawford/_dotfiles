@@ -23,6 +23,11 @@ if test -d "$HOME/bin"
     fish_add_path $HOME/bin
 end
 
+# T3 Code CLI
+if test -d "$HOME/.t3/bin"
+    fish_add_path $HOME/.t3/bin
+end
+
 # blood
 if test -d "$HOME/.blood/bin"
     fish_add_path $HOME/.blood/bin

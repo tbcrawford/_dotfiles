@@ -15,5 +15,8 @@ path_add "$HOME/bin"
 # Blood compiler
 path_add "$HOME/.blood/bin"
 
+# T3 Code CLI
+path_add "$HOME/.t3/bin"
+
 # User local binaries (highest priority)
 path_add "$HOME/.local/bin"
