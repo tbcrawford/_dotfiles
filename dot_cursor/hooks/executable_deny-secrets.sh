@@ -18,7 +18,7 @@ secret_cmd="(^|[^A-Za-z0-9_.-])(fnox[^;&|]*[[:space:]](get|export|env|edit|tui|-
 auth0_write="[[:space:]](create|update|delete|set|unset|set-[a-z-]+|update-[a-z-]+|add|remove|assign|unblock|revoke|push|import|deploy|publish|rollback|enable|disable|customize|switch|trigger|redeliver|redeliver-many|create-ticket|install|setup|advance-ramp|verify|post|put|patch)$b"
 
 auth0_needs_approval() {
-  printf '%s\n' "$1" | tr ';&|' '\n\n\n' | while IFS= read -r segment; do
+  printf '%s\n' "$1" | tr ';&|' '[\n*]' | while IFS= read -r segment; do
     printf '%s' "$segment" | grep -Eq '(^|[^A-Za-z0-9_.-])auth0[[:space:]]' || continue
     printf '%s' "$segment" | grep -Eq "$auth0_write" || continue
     if printf '%s' "$segment" | grep -Eq 'lending-(test|prod)' || ! printf '%s' "$segment" | grep -Eq -- '--tenant'; then
