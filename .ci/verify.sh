@@ -98,7 +98,7 @@ for shell in fish zsh bash; do
     fi
 
     # The line where the command was typed must start with a rendered prompt.
-    if printf '%s\n' "$plain" | grep -qE '^.*[^[:space:]].*echo __verify_ready__'; then
+    if grep -qE '^.*[^[:space:]].*echo __verify_ready__' <<<"$plain"; then
         pass "$shell shows a prompt without errors"
     else
         fail "$shell shows a prompt" "$plain"

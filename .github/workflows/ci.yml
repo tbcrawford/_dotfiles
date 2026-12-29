@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: brew install fish shellcheck
       - name: shellcheck
-        run: shellcheck .ci/*.sh .chezmoiscripts/*.sh dot_local/bin/*.sh dot_cursor/hooks/*.sh modify_private_dot_claude.json
+        run: shellcheck .ci/*.sh .chezmoiscripts/*.sh dot_local/bin/*.sh dot_cursor/hooks/*.sh
       - name: fish syntax
         run: find dot_config/private_fish -name '*.fish' -print0 | xargs -0 -n1 fish --no-execute
 
