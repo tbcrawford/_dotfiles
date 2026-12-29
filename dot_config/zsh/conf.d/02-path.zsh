@@ -12,5 +12,8 @@ path_add "$HOME/.cargo/bin"
 
 path_add "$HOME/bin"
 
+# Blood compiler
+path_add "$HOME/.blood/bin"
+
 # User local binaries (highest priority)
 path_add "$HOME/.local/bin"

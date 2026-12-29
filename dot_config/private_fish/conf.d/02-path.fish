@@ -22,3 +22,8 @@ end
 if test -d "$HOME/bin"
     fish_add_path $HOME/bin
 end
+
+# blood
+if test -d "$HOME/.blood/bin"
+    fish_add_path $HOME/.blood/bin
+end

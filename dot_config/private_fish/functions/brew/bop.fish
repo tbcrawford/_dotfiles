@@ -19,6 +19,11 @@ function bop -d "Update Homebrew and all installed packages"
 
     npx skills update -g
 
+    # Blood compiler: installs the latest stable toolchain and makes it the default
+    if test -x $HOME/.blood/bin/blood
+        $HOME/.blood/bin/blood update
+    end
+
     # Executor 2 beta lives in Homebrew Node's global packages (the brew formula breaks its
     # Keychain binding). Plain `npm` is mise's Node, so call Homebrew's npm directly. Reinstalling
     # restarts the background server, so install and restart only when a newer beta is out.
